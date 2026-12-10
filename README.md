@@ -11,6 +11,21 @@ Terraform repository for Cloudflare infrastructure. The layout uses **multiple i
 
 Typical flow: pick a stack, initialize, plan, and apply. Stacks do not share state with each other, which isolates changes and blast radius.
 
+## Architecture
+
+Each stack has its own Terraform root and state. Shared modules are consumed by stacks, while pull requests plan affected stacks and merges to `main` apply them.
+
+```mermaid
+flowchart LR
+  Modules["🧱 Shared modules"] --> StackA["📦 Stack A"]
+  Modules --> StackB["📦 Stack B"]
+  StackA --> StateA["🗃️ State A"]
+  StackB --> StateB["🗃️ State B"]
+  PR["🔎 Pull request"] --> Plan["🧮 Terraform plan"]
+  Main["🚀 Merge to main"] --> Apply["☁️ Terraform apply"]
+  Plan --> Apply
+```
+
 ## Prerequisites
 
 - [Terraform](https://www.terraform.io/) installed
