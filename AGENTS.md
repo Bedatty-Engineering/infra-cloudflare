@@ -194,3 +194,8 @@ Before finishing:
 - `website-<stack>` environment mapping still works
 - Terraform changes respect sensitive-value handling
 - changes are scoped to the intended stack/module boundary
+
+## README footer
+
+- End the repository README with the shared Bedatty Engineering footer from [the organization README](https://github.com/Bedatty-Engineering/.github/blob/main/README.md). Keep it identical across repositories.
+- Do not add a separate `Credits` section just to repeat Bedatty Engineering ownership or maintainer attribution. Keep license and copyright notices in their own section.
