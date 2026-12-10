@@ -1,6 +1,15 @@
-# infra-cloudflare
+<table><tr>
+<td><img src="https://github.com/Bedatty-Engineering.png" alt="Bedatty Engineering" width="72" /></td>
+<td><h1>infra-cloudflare</h1></td>
+</tr></table>
 
-Terraform repository for Cloudflare infrastructure. The layout uses **multiple independent stacks** (each with its own state and scope), sharing **modules** where it makes sense.
+[![Terraform](https://img.shields.io/badge/Terraform-IaC-7B42BC?logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform)
+[![Cloudflare](https://img.shields.io/badge/Cloudflare-infrastructure-F38020?logo=cloudflare&logoColor=white)](https://www.cloudflare.com/)
+[![License](https://img.shields.io/badge/license-MIT-2ea44f)](./LICENSE)
+
+Manage Cloudflare hosting, DNS, and deployment infrastructure through
+independent Terraform stacks. Each stack owns its own state and may consume
+shared modules.
 
 ## How it works
 
@@ -10,6 +19,21 @@ Terraform repository for Cloudflare infrastructure. The layout uses **multiple i
 - **CI** — plan runs on pull requests and apply runs on pushes to `main`. Jobs are selected per changed stack and executed in parallel through a matrix.
 
 Typical flow: pick a stack, initialize, plan, and apply. Stacks do not share state with each other, which isolates changes and blast radius.
+
+## Architecture
+
+Each stack has its own Terraform root and state. Shared modules are consumed by stacks, while pull requests plan affected stacks and merges to `main` apply them.
+
+```mermaid
+flowchart LR
+  Modules["🧱 Shared modules"] --> StackA["📦 Stack A"]
+  Modules --> StackB["📦 Stack B"]
+  StackA --> StateA["🗃️ State A"]
+  StackB --> StateB["🗃️ State B"]
+  PR["🔎 Pull request"] --> Plan["🧮 Terraform plan"]
+  Main["🚀 Merge to main"] --> Apply["☁️ Terraform apply"]
+  Plan --> Apply
+```
 
 ## Prerequisites
 

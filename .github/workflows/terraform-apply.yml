@@ -47,7 +47,7 @@ jobs:
 
           if [ -n "$MODULES_CHANGED" ]; then
             echo "Module changes detected - applying all stacks"
-            STACKS=$(ls stacks/ | jq -R . | jq -sc .)
+            STACKS=$(find stacks -mindepth 1 -maxdepth 1 -type d | sort | sed 's#^stacks/##' | jq -R . | jq -sc .)
           else
             if [ -z "$CHANGED" ]; then
               echo "No stack changes detected"
