@@ -181,6 +181,10 @@ To work efficiently in this repo:
 - keep explanations short and operational
 - prefer concrete fixes over speculative redesign
 
+## README standard
+
+Keep `README.md` accurate and task-oriented. Explain the repository's purpose, stack and directory model, prerequisites, local commands, CI behavior, and required GitHub Environment configuration. Keep the stack/module relationship clear and include a Mermaid diagram with relevant emoji labels when it helps explain plan/apply flow. Update README commands and environment names when implementation changes.
+
 ## Completion Checklist
 
 Before finishing:
