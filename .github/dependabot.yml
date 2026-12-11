@@ -1,0 +1,89 @@
+version: 2
+updates:
+  - package-ecosystem: terraform
+    directory: /modules/dns
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - terraform
+    commit-message:
+      prefix: "chore(deps): "
+
+  - package-ecosystem: terraform
+    directory: /modules/static-site
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - terraform
+    commit-message:
+      prefix: "chore(deps): "
+
+  - package-ecosystem: terraform
+    directory: /modules/worker
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - terraform
+    commit-message:
+      prefix: "chore(deps): "
+
+  - package-ecosystem: terraform
+    directory: /stacks/ieq-va
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - terraform
+    commit-message:
+      prefix: "chore(deps): "
+
+  - package-ecosystem: terraform
+    directory: /stacks/profile
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - terraform
+    commit-message:
+      prefix: "chore(deps): "
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - ci
+    commit-message:
+      prefix: "chore(deps): "
+    groups:
+      actions:
+        patterns:
+          - "*"
